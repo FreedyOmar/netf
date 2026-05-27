@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+
+    <link rel="shortcut icon" href="img/Logo-site.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="media.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+
+        .intro{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: black;
+            z-index: 99999;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .intro video{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .click__texto{
+            position: absolute;
+            color: white;
+            font-size: 22px;
+            font-family: 'Montserrat', sans-serif;
+            z-index: 2;
+            background: rgba(0,0,0,0.5);
+            padding: 15px 25px;
+            border-radius: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse{
+            0%{
+                transform: scale(1);
+            }
+
+            50%{
+                transform: scale(1.05);
+            }
+
+            100%{
+                transform: scale(1);
+            }
+        }
+
+        #contenidoOriginal{
+            display: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="intro" id="intro">
+
+        
+
+       <video id="videoIntro" autoplay muted>
+            <source src="/vid/videoplayback.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+    <!-- TU HTML ORIGINAL -->
+    <div id="contenidoOriginal">
+
+        <div class="celular__cabeca">
+            <img src="img/Netflix_logo.png" alt="Logo da netflix" class="celular__logo">
+            <img src="img/Editar-perfil.png" alt="Gerenciar Perfis" class="celular__edit">
+        </div>
+
+        <section class="escolha">
+            <h1 class="escolha__texto">Quien esta viendo?</h1>
+
+            <ul class="escolha__perfil">
+
+                <li class="escolha__lista">
+                    <a href="principal.html" class="perfil">
+                        <img src="img/perfil1.jpeg" alt="Foto de perfil" class="perfil__foto">
+                    </a>
+
+                    <p class="perfil__texto">
+                        Ketty Milena
+                    </p>
+                </li>
+
+                <li class="escolha__lista">
+                    <img src="img/Mais-perfil.png" alt="Adicionar perfil" class="perfil__foto mais">
+
+                    <p class="perfil__texto">
+                        Adicionar perfil
+                    </p>
+                </li>
+
+            </ul>
+
+            <button class="botao">
+                Generar perfil
+            </button>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        const intro = document.getElementById("intro");
+        const video = document.getElementById("videoIntro");
+        const contenido = document.getElementById("contenidoOriginal");
+        const textoClick = document.getElementById("textoClick");
+
+
+
+        // CUANDO TERMINE EL VIDEO
+        video.onended = () => {
+
+            intro.style.display = "none";
+
+            contenido.style.display = "block";
+
+        };
+
+    </script>
+
+</body>
+</html>
